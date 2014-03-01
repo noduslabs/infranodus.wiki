@@ -40,3 +40,14 @@ It should display something like:
 
 Add the first node by registering the first user.
 
+### Manually deleting statements
+
+The query below finds the statement by unique ID (s), finds all incoming and outgoing relationships of this statement (rel), finds all the concepts connected to that statement (c1, c2), finds all the relationships between these concepts made within the statement to be deleted (to), finds all the relations of these concepts to the user and to the context (by, at) created within this statement. Then the following relations: rel, by, at and to are deleted, as well as the statement itself. However, it keeps the nodes and the context intact.
+
+    MATCH (s:Statement{uid:"9a557df0-a170-11e3-ace9-1fa4c6cf2894"}), 
+    s-[rel]-a WITH rel, s MATCH c1-[:OF]->s<-[:OF]-c2, c1-[to:TO]->c2, c1-[by:BY]->u, c2-[at:AT]->ctx 
+    WHERE to.statement="9a557df0-a170-11e3-ace9-1fa4c6cf2894" AND  
+    by.statement="9a557df0-a170-11e3-ace9-1fa4c6cf2894" AND 
+    at.statement="9a557df0-a170-11e3-ace9-1fa4c6cf2894" 
+    DELETE s,rel,to,by,at;
+
