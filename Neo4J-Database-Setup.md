@@ -1,6 +1,7 @@
-## Install the new Neo4J database
-
 These instructions will lead you through setting up your own local version of Neo4J graph database for use with InfraNodus.
+
+
+## Install the new Neo4J database
 
 Download version > 2.0 of Neo4J from [www.neo4j.org](http://www.neo4j.org/download) and follow the installation instructions.
 
