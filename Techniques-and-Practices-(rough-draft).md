@@ -42,6 +42,11 @@ When trying something that doesn't work for more than 20 minutes, formalize the 
 What we can learn from Git is that it makes sense to create branches that relate to certain milestones, so there's always a way to trace back genesis of a program. Also, there is a possibility to work on several features in parallel and to come back to one branch in order to be informed about the other. 
 
 
+### Winnerless Competition
+
+Nonequilibrium stability and sensitivity to external environment is best maintained when there are several forces at play. So it makes sense to focus on several (2-3) different aspects of the software at once, so that one does not get stuck into some kind of tunnel vision.  
+
+
 ### Refactoring
 
 Always come back to the code and ask how it could be more elegant and efficient.
