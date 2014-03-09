@@ -80,3 +80,10 @@ When everything happens at the same time, we are forced to think of processes as
 ### One Step at a Time
 
 Changing everything at the same time creates more possibilities for unexpected interactions. In the best traditions of scientific experiments, change one parameter, test, see how it affects the rest, move on, change the next one, etc.
+
+
+### Next Step
+
+Before making a break it's always good to know what should be done next (can also be that the next job is to find out what is to be done next:)
+
+
