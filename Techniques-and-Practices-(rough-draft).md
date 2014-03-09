@@ -1,3 +1,5 @@
+Some tips and techniques that can help make programming into something more fun, sustainable, and inspiring for other areas of life...
+
 ### Branch by Abstraction
 
 This is a technique to make large-scale change without disrupting the operation. 
