@@ -1,0 +1,60 @@
+### Branch by Abstraction
+
+This is a technique to make large-scale change without disrupting the operation. 
+
+A layer of abstraction is created between the part of the software that will not be changed (e.g. the interface) and the part that is to be changed (e.g. moving to a new database). We then start to gradually implement the changes, swapping over the functionality from the old part to the new part via the abstraction layer, so operations are not disrupted. More on [branch by abstraction](http://polysingularity.com/branch-by-abstraction/).
+
+
+### Test by Abstraction
+
+A new feature is to be implemented into the software. We first create a mock-up that does not affect the essential functioning of the program and test its functionality. Once we know it works, we make a switch between the vital part and the new part, without disrupting the operations.
+
+
+### Less Code, More Modules
+
+A good commit is when the code is removed. It makes sense to separate operations into separate modules, which then are connected together according to the specific purposes. Repeating chunks of code should be avoided.
+
+
+### MVC
+
+Model-View-Controller
+
+
+### Abstract Replacemenet
+
+Sometimes a complex task, in order to be resolved, has to be coarse-grained (i.e. simplified into bigger, easier to operate blocks). Once it is resolved on that macro level, we can zoom back in and work on the smaller scale again (e.g. using sin and cos functions in math to resolve complex equations as the sin/cos allow different kind of operations and relationships).
+
+
+### Contextual Shifting
+
+When encountering unresolvable problem, trying to look at it from a different perspective. Is that functionality really needed? Can it be resolved in a different way? How could the same purpose be served in a different way?
+
+
+### Persistence vs Asking Questions
+
+When trying something that doesn't work for more than 20 minutes, formalize the problem into a question, post it on StackOverflow (or ask colleagues), and work on something else until the answer arrives. If no answer arrives, try contextual shifting above.
+
+
+### Branching
+
+What we can learn from Git is that it makes sense to create branches that relate to certain milestones, so there's always a way to trace back genesis of a program. Also, there is a possibility to work on several features in parallel and to come back to one branch in order to be informed about the other. 
+
+
+### Refactoring
+
+Always come back to the code and ask how it could be more elegant and efficient.
+
+
+### User Proposition Hypothesis
+
+The product should always serve a certain purpose that's clearly identifiable.
+
+
+### Gradual Implementation
+
+It makes sense to implement the features gradually, so that users can learn them easier. Plus they may then also influence which features appear at what time.
+
+
+### Think API
+
+Interfaces allow many possibilities, but with an API always in mind we can build more robust, easy-to-use, clear software. Every new feature should be implemented in API as well before it's finalized, to make sure it's not just some momentous gratuitous fruit of imagination, but a practically feasible feature that adds value also for interoperability. 
