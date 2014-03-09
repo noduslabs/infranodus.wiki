@@ -65,3 +65,8 @@ It makes sense to implement the features gradually, so that users can learn them
 ### Think API
 
 Interfaces allow many possibilities, but with an API always in mind we can build more robust, easy-to-use, clear software. Every new feature should be implemented in API as well before it's finalized, to make sure it's not just some momentous gratuitous fruit of imagination, but a practically feasible feature that adds value also for interoperability. 
+
+
+### Deadlines and Rhythms
+
+Relate processes back to the human timescale.
