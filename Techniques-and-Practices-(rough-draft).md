@@ -70,3 +70,8 @@ Interfaces allow many possibilities, but with an API always in mind we can build
 ### Deadlines and Rhythms
 
 Relate processes back to the human timescale.
+
+
+### Asynchronicity
+
+When everything happens at the same time, we are forced to think of processes as co-isolated multiplicities that interact on the global level and yet retain their essence. It then becomes less about the narrative and more about the relations of one functionality towards the other. There is no more chronology of events, rather, there are happenings that consist of temporary synchronizations across various modules to fulfil a specific task (usually triggered by users). The narrative then has multiple possible flows, which may freely relate to one another depending on the context, intention and circumstances. 
