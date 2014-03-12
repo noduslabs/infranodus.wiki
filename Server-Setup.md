@@ -36,14 +36,16 @@ The recommendations below are for setting up your own InfraNodus app running on 
 
 and then 
 
-`    {
-        "neo4j":  {
-            "host": "localhost:7474",
-            "username": "infranodus",
-            "password": "SaltAndPepper81"
-        },
-        "secrets": {
-            "invitation": "pwsym50"
-        }
-    }
-`
+      {
+          "neo4j":  {
+              "host": "localhost:7474",
+              "username": "infranodus",
+              "password": "SaltAndPepper81"
+          },
+          "secrets": {
+              "invitation": "pwsym50"
+          }
+      }
+ 
+
+dfsa
