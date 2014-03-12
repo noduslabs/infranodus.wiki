@@ -22,3 +22,7 @@ The recommendations below are for setting up your own InfraNodus app running on 
 
 * The app is probably already started (running hello-world.js script) so let's stop it
    `stop app`
+
+* Set the `process.env.PORT` parameter globally to the right value (available in WebFaction CP)
+   `export PORT=28721`
+
