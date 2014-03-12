@@ -27,3 +27,21 @@ The recommendations below are for setting up your own InfraNodus app running on 
 * Set the `process.env.PORT` parameter globally to the right value (available in WebFaction CP)
 >     export PORT=28721
 
+* Get into the folder where you want to install infranodus and get the master branch of repo:
+>     git clone https://github.com/noduslabs/infranodus.git
+(this will also create an origin)
+
+• The repo doesn't have a configuration file, which you might want to create if you want to adjust Neo4j port, username, password parameters and set up the invite-only registration:
+>     nano config.json
+and then 
+> {
+>     "neo4j":  {
+>         "host": "localhost:7474",
+>         "username": "",
+>         "password": ""
+>     },
+>     "secrets": {
+>         "invitation": "your_invite_code_here"
+>     }
+> }
+
