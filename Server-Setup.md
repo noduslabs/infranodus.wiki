@@ -17,7 +17,8 @@ The recommendations below are for setting up your own InfraNodus app running on 
 * Once logged in, 
    `cd webapps/your_app_name`
 
-* Make Node (which is in the bin root folder) accessible anywhere
+* Make Node (which is in the bin root folder) accessible anywhere (otherwise you'll have to use ./bin/node instead of simply node)
    `export PATH=$PWD/bin:$PATH`
 
-
+* The app is probably already started (running hello-world.js script) so let's stop it
+   `stop app`
