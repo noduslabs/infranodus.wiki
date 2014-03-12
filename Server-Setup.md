@@ -39,11 +39,11 @@ and then
       {
           "neo4j":  {
               "host": "localhost:7474",
-              "username": "infranodus",
-              "password": "SaltAndPepper81"
+              "username": "",
+              "password": ""
           },
           "secrets": {
-              "invitation": "pwsym50"
+              "invitation": "invite_code"
           }
       }
  
