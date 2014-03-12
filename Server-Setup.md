@@ -25,5 +25,5 @@ The recommendations below are for setting up your own InfraNodus app running on 
     stop app
 
 * Set the `process.env.PORT` parameter globally to the right value (available in WebFaction CP)
-    export PORT=28721
+>     export PORT=28721
 
