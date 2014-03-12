@@ -34,14 +34,14 @@ The recommendations below are for setting up your own InfraNodus app running on 
 • The repo doesn't have a configuration file, which you might want to create if you want to adjust Neo4j port, username, password parameters and set up the invite-only registration:
 >     nano config.json
 and then 
-> {
->     "neo4j":  {
->         "host": "localhost:7474",
->         "username": "",
->         "password": ""
->     },
->     "secrets": {
->         "invitation": "your_invite_code_here"
+>     {
+>         "neo4j":  {
+>             "host": "localhost:7474",
+>             "username": "",
+>             "password": ""
+>         },
+>         "secrets": {
+>             "invitation": "your_invite_code_here"
+>         }
 >     }
-> }
 
