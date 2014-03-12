@@ -17,7 +17,7 @@ The recommendations below are for setting up your own InfraNodus app running on 
 * Once logged in, 
    `cd webapps/your_app_name`
 
-c) Make Node (which is in the bin root folder) accessible anywhere
-   export PATH=$PWD/bin:$PATH
+* Make Node (which is in the bin root folder) accessible anywhere
+   `export PATH=$PWD/bin:$PATH`
 
 
