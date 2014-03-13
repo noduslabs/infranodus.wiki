@@ -62,7 +62,7 @@ Just download the JAR file (the link at the bottom of README.md) copy it to your
 > `# USER AUTHENTIFICATION FOR DB`
 > `# https://github.com/neo4j-contrib/authentication-extension/tree/2.0`
 
-> org.neo4j.server.credentials=username:password
+> org.neo4j.server.credentials=admin_username:admin_password
 > org.neo4j.server.thirdparty_jaxrs_classes=org.neo4j.server.extension.auth=/auth 
 
 As the final step, log in your SSH and add a user for your app (so it's not the same as admin above):
@@ -71,6 +71,6 @@ As the final step, log in your SSH and add a user for your app (so it's not the 
 
 To check if the user was added:
 
-     curl --user username:password http://localhost:7474/auth/list
+     curl --user username:password http://localhost:7474/auth/list -u admin_username:admin_password
 
 
