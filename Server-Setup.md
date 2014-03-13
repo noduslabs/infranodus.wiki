@@ -24,7 +24,7 @@ The recommendations below are for setting up your own InfraNodus app running on 
 * The app is probably already started (running hello-world.js script) so let's stop it
 >     stop app
 
-* Set the `process.env.PORT` parameter globally to the right value (available in WebFaction CP)
+* Set the `process.env.PORT` parameter globally to the right value (available in WebFaction CP) 
 >     export PORT=28721
 
 * Get into the folder where you want to install infranodus and get the master branch of repo:
@@ -48,4 +48,25 @@ and then
       }
  
 
-dfsa
+### 3. Setting up Java 
+
+InfraNodus runs on Neo4J graph database, which runs in Java. So you need to download JRE 7 (Java Runtime Environment 7) Linux 64bit from Oracle's website. Then use this to copy it to your server's home folder:
+
+      scp ~/Downloads/jre-7-linux-x64.gz username@server_number.webfaction.com: 
+
+After that, untar it:
+
+      tar -xf jre-7-linux-x64.gz 
+  
+A new folder jre1.7.0 will be created in the home folder. Let's add it into $PATH, so that version of Java is automatically used on the server:
+
+    nano .bashrc
+
+to open the settings file... then add:
+
+    PATH=/home/username/jre1.7.0/bin:$PATH
+    export PATH
+
+
+ 
+   
