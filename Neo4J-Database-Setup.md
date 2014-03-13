@@ -59,8 +59,8 @@ This plugin is good: [Neo4J Authentication Plugin](https://github.com/neo4j-cont
 
 Just download the JAR file (the link at the bottom of README.md) copy it to your `neo4j-2.0/plugins` directory (make sure the database is not running - do a `neo4j status` check). Then go to `conf/neo4j-server.properties` and add the following lines at the bottom:
 
-> # USER AUTHENTIFICATION FOR DB
-> # https://github.com/neo4j-contrib/authentication-extension/tree/2.0
+> `# USER AUTHENTIFICATION FOR DB`
+> `# https://github.com/neo4j-contrib/authentication-extension/tree/2.0`
 
 > org.neo4j.server.credentials=username:password
 > org.neo4j.server.thirdparty_jaxrs_classes=org.neo4j.server.extension.auth=/auth 
