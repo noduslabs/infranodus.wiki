@@ -51,3 +51,26 @@ The query below finds the statement by unique ID (s), finds all incoming and out
     at.statement="9a557df0-a170-11e3-ace9-1fa4c6cf2894" 
     DELETE s,rel,to,by,at;
 
+### Securing Your Neo4J Database
+
+You may want to secure your Neo4J database, so the access to it is available only with a login/password.
+
+This plugin is good: [Neo4J Authentication Plugin](https://github.com/neo4j-contrib/authentication-extension/tree/2.0) - Make sure you use the version for 2.0 database.
+
+Just download the JAR file (the link at the bottom of README.md) copy it to your `neo4j-2.0/plugins` directory (make sure the database is not running - do a `neo4j status` check). Then go to `conf/neo4j-server.properties` and add the following lines at the bottom:
+
+> # USER AUTHENTIFICATION FOR DB
+> # https://github.com/neo4j-contrib/authentication-extension/tree/2.0
+
+> org.neo4j.server.credentials=username:password
+> org.neo4j.server.thirdparty_jaxrs_classes=org.neo4j.server.extension.auth=/auth 
+
+As the final step, log in your SSH and add a user for your app (so it's not the same as admin above):
+
+      curl --user username:password -d "user=username1:password1" http://localhost:PORT_NUMBER/auth/add-user-rw
+
+To check if the user was added:
+
+     curl --user username:password http://localhost:7474/auth/list
+
+
