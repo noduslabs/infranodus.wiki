@@ -68,5 +68,50 @@ to open the settings file... then add:
     export PATH
 
 
- 
+### 4. Installing and Setting Up Neo4J
+
+Now that Java is installed and the app is there, let's install Neo4J. To quote WebFaction support:
+
+> 1. Install Java 7 as previously advised.
+
+> 2. Create a new 'custom app listening on port' application in our control panel to reserve a port for your Neo4J HTTP interface.
+
+> 3. Create a second 'custom app listening on port' application in our control panel to reserve a port for your Neo4J HTTPS interface.
+
+> 4. SSH into your server and run the following commands:
+
+> cd ~
+> wget http://dist.neo4j.org/neo4j-community-2.0.1-unix.tar.gz
+> tar zxf neo4j-community-2.0.1-unix.tar.gz 
+> cd neo4j-community-2.0.1
+
+> 5. Edit conf/neo4j-server.properties to set org.neo4j.server.webserver.port and org.neo4j.server.webserver.https.port to the port numbers you were assigned in steps 1 and 2.
+
+> 6. Add the app from step 1 to a HTTP site.
+
+> 7. Add the app from step 2 to a HTTPS site.
+
+> 8. Start the neo4j server.
+
+(you might want to add /bin folder of neo4j into $PATH so it's easier to launch it.
+
+
+### 5. Automatic App Relaunching
+
+To make it possible that the app runs while you're not inside the shell, use forever for Node.Js or it's also possible to do it using WebFaction's own scripts. By default they launch hello-world, but if you edit the start script at 
+
+     /home/your_username/webapps/your_nodejs_app/bin/start  
    
+and change `hello-world` to `app` then it should work fine.
+
+The cron job automatically relaunches it every 20 minutes. 
+
+To view current cronjobs:
+
+    crontab -l
+
+To edit (make it more often, for example):
+
+    crontab -e
+
+
