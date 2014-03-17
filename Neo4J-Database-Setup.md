@@ -43,6 +43,8 @@ Add the first node by registering the first user.
 
 ### Automatic indexing
 
+**Note: this is necessary only if you're running a large database and want to ensure it's faster**
+
 The current data model relies on relationship properties when retrieving nodes. Future implementations may shift towards a different data model, where relations will be represented as nodes, but for now this is the way it is. So it makes sense to create automatic indexing on some relationship properties that are used in queries.
 
 In order to do that, first, make sure there is no auto_indexing set up. Then stop the database (if it's running).
@@ -62,7 +64,37 @@ To set up auto-indexing for relations:
 
      `curl -u 'username:password' -H "Content-Type: application/json" -d '{"name" : "relationship_auto_index","config" : {"type" : "fulltext","provider" : "lucene"}}' -i http://localhost:7474/db/data/index/relationship/`
 
--H tells curl which headers to use, -u provides username and password (if you're using them), -d tell us it's a post request and the data inside {} is json. -i tells curl to show the response and the link is where the POST request is directed.
+-H tells curl which headers to use, 
+-u provides username and password (if you're using them), 
+-d tell us it's a post request and the data inside {} is json. 
+-i tells curl to show the response and the link is where the POST request is directed.
+(-X PUT can be used for PUT requests if needed)
+
+Finally, for the relationships that were created before the automatic indexing was added, you need to run the following queries using `neo4j-shell` 
+
+     START rel=relationship(*)
+     WHERE has(rel.gapscan)
+     WITH rel
+     SET rel.gapscan = rel.gapscan
+     RETURN count(rel);
+
+     START rel=relationship(*)
+     WHERE has(rel.statement)
+     WITH rel
+     SET rel.statement = rel.statement
+     RETURN count(rel);
+
+     START rel=relationship(*)
+     WHERE has(rel.context)
+     WITH rel
+     SET rel.context = rel.context
+     RETURN count(rel);
+
+     START rel=relationship(*)
+     WHERE has(rel.user)
+     WITH rel
+     SET rel.user = rel.user
+     RETURN count(rel);
 
 
 ### Manually deleting statements
@@ -97,4 +129,3 @@ As the final step, log in your SSH and add a user for your app (so it's not the 
 To check if the user was added:
 
      curl --user username:password http://localhost:7474/auth/list -u admin_username:admin_password
-
