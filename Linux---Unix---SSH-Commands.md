@@ -19,6 +19,7 @@ A to append to the end of the line
 Esc to quick insert mode
 :wq - write and quit
 :q - quit without writing
+[more here](http://www.radford.edu/~mhtay/CPSC120/VIM_Editor_Commands.htm)
 
 Create file:
 `touch filename`
