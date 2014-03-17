@@ -19,6 +19,7 @@ Then navigate to http://localhost:7474/webadmin/#/console and create indexes for
     CREATE INDEX ON :Concept(uid);
     CREATE INDEX ON :Context(name);
     CREATE INDEX ON :Context(uid);
+    CREATE INDEX ON :Context(by)
     CREATE INDEX ON :Statement(name);
     CREATE INDEX ON :Statement(uid);
 
@@ -39,6 +40,30 @@ It should display something like:
     } ]
 
 Add the first node by registering the first user.
+
+### Automatic indexing
+
+The current data model relies on relationship properties when retrieving nodes. Future implementations may shift towards a different data model, where relations will be represented as nodes, but for now this is the way it is. So it makes sense to create automatic indexing on some relationship properties that are used in queries.
+
+In order to do that, first, make sure there is no auto_indexing set up. Then stop the database (if it's running).
+
+Then, follow instructions on [neo4j autoindexing](http://docs.neo4j.org/chunked/stable/rest-api-configurable-auto-indexes.html), which basically say you should go to your neo4j.properties file (usually will be in /usr/Local/Cellar/neo4j/neo4j-community.../conf folder and uncomment the following lines:
+
+     relationship_auto_indexing=true
+     relationship_keys_indexable=since
+
+Then check what indexes are set:
+
+     curl -i -u 'username:password' http://localhost:7474/db/data/index/auto/relationship/status
+
+Then...
+
+To set up auto-indexing for relations:
+
+     `curl -u 'username:password' -H "Content-Type: application/json" -d '{"name" : "relationship_auto_index","config" : {"type" : "fulltext","provider" : "lucene"}}' -i http://localhost:7474/db/data/index/relationship/`
+
+-H tells curl which headers to use, -u provides username and password (if you're using them), -d tell us it's a post request and the data inside {} is json. -i tells curl to show the response and the link is where the POST request is directed.
+
 
 ### Manually deleting statements
 
@@ -72,5 +97,4 @@ As the final step, log in your SSH and add a user for your app (so it's not the 
 To check if the user was added:
 
      curl --user username:password http://localhost:7474/auth/list -u admin_username:admin_password
-
 
