@@ -39,5 +39,7 @@ To make that command executable, add to the beginning
 To make a file executable:
 `chmod -x file_name`
 
+Directory size:
+`du -hs ~/folder-name`
 
 
