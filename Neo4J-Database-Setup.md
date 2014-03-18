@@ -70,6 +70,13 @@ To set up auto-indexing for relations:
 -i tells curl to show the response and the link is where the POST request is directed.
 (-X PUT can be used for PUT requests if needed)
 
+Check once again if all the right relationship properties are being indexed:
+
+`curl -i -u 'username:password' http://localhost:7474/db/data/index/auto/relationship/properties`
+
+should output: `[ "statement", "context", "gapscan", "user" ]`
+
+
 Finally, for the relationships that were created before the automatic indexing was added, you need to run the following queries using `neo4j-shell` 
 
      START rel=relationship(*)
@@ -95,6 +102,12 @@ Finally, for the relationships that were created before the automatic indexing w
      WITH rel
      SET rel.user = rel.user
      RETURN count(rel);
+
+
+To make sure it worked, list the any user's ID (if exists) and check the relations
+
+curl -i -u username:password http://localhost:7474/db/data/index/relationship/relationship_auto_index/user/
+
 
 
 ### Manually deleting statements
