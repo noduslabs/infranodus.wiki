@@ -52,7 +52,7 @@ In order to do that, first, make sure there is no auto_indexing set up. Then sto
 Then, follow instructions on [neo4j autoindexing](http://docs.neo4j.org/chunked/stable/rest-api-configurable-auto-indexes.html), which basically say you should go to your neo4j.properties file (usually will be in /usr/Local/Cellar/neo4j/neo4j-community.../conf folder and uncomment the following lines:
 
      relationship_auto_indexing=true
-     relationship_keys_indexable=since
+     relationship_keys_indexable=user,context,statement,gapscan
 
 Then check what indexes are set:
 
