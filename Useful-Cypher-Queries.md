@@ -1,3 +1,7 @@
 To get the most connected statements between the two users:
 
      MATCH (u1:User{name:"waytorussia"}), (u2:User{name:"admin"}), (s1:Statement), (s2:Statement), s1-[:BY]->u1, s2-[:BY]->u2 WITH DISTINCT s1, s2 MATCH p=s1<-[:OF]-c-[:OF]->s2 WITH count(p) AS paths, s1, s2 RETURN s1,s2,paths ORDER BY paths DESC LIMIT 1;
+
+To get the most connected statements for only one user (the ones who share the most concepts):
+
+     MATCH (u1:User{name:"user_name"}), (s1:Statement), s1-[:BY]->u1 WITH DISTINCT s1,u1 MATCH (s2:Statement), s2-[:BY]->u1, p=s1<-[:OF]-c-[:OF]->s2 WHERE s1 <> s2 WITH DISTINCT count(p) AS paths, s1, s2 RETURN s1,s2,paths ORDER BY paths DESC;
