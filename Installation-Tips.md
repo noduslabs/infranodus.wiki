@@ -1,0 +1,1 @@
+To install node lemmer you might need to download it from https://github.com/grachev/node-lemmer, copy the files inside node-lemmer-master to node_modeles/node-lemmer folder (overwrite), and then run npm install node-lemmer in node_modules.
