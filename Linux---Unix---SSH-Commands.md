@@ -42,4 +42,7 @@ To make a file executable:
 Directory size:
 `du -hs ~/folder-name`
 
+Copy a file from the server to the local machine:
+`scp -r your_username@remotehost.edu:backups/ /some/local/directory`
+
 
