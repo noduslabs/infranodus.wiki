@@ -87,3 +87,7 @@ Changing everything at the same time creates more possibilities for unexpected i
 Before making a break it's always good to know what should be done next (can also be that the next job is to find out what is to be done next:)
 
 
+### Along the Flows
+
+When there is a task to be done, identify it as a flow. See what other flows it may help flow, so that the cumulative flow is beneficial for the whole project. If the task is against the flow then it should reconsidered using a different perspective.
+
