@@ -75,7 +75,7 @@ Relate processes back to the human timescale.
 ### Asynchronicity
 
 When everything happens at the same time, we are forced to think of processes as co-isolated multiplicities that interact on the global level and yet retain their essence. It then becomes less about the narrative and more about the relations of one functionality towards the other. There is no more chronology of events, rather, there are happenings that consist of temporary synchronizations across various modules to fulfil a specific task (usually triggered by users). The narrative then has multiple possible flows, which may freely relate to one another depending on the context, intention and circumstances. 
-
+TODO: Think of a network structure that could be implemented to deal with something like that.
 
 ### One Step at a Time
 
@@ -90,4 +90,9 @@ Before making a break it's always good to know what should be done next (can als
 ### Along the Flows
 
 When there is a task to be done, identify it as a flow. See what other flows it may help flow, so that the cumulative flow is beneficial for the whole project. If the task is against the flow then it should reconsidered using a different perspective.
+
+
+### Unresolved Issues
+
+Sometimes there are unresolved issues. One way of dealing with them is to pretend like it's resolved and imagine what needs to be done after that, create it, and then come back to the issue. It's important to understand also that the resolution that is about to come will be congruent with the next step that is already made, so what was created based on what has not been resolved does not have to be rewritten too much.
 
