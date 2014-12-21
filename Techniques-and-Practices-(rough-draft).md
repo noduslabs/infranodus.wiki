@@ -96,3 +96,16 @@ When there is a task to be done, identify it as a flow. See what other flows it 
 
 Sometimes there are unresolved issues. One way of dealing with them is to pretend like it's resolved and imagine what needs to be done after that, create it, and then come back to the issue. It's important to understand also that the resolution that is about to come will be congruent with the next step that is already made, so what was created based on what has not been resolved does not have to be rewritten too much.
 
+
+### Checking Assumptions
+
+Often there is an assumption about how something works. However, checking the internal processes (or a library) might reveal a different logic at work that assumed before and lead to a different solution.
+
+
+### Persistence
+
+Should be directed towards the flow, not towards the wall or a solution that is stuck.
+
+
+
+
