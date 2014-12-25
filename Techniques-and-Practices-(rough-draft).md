@@ -107,5 +107,7 @@ Often there is an assumption about how something works. However, checking the in
 Should be directed towards the flow, not towards the wall or a solution that is stuck.
 
 
+### Crutches
 
+Sometimes crutches might be used to hold the code together. However, at a certain degree of complexity they won't work anymore. Which means that one either has to stop implementing new features or do a rewrite of the function that crutches were achieving, in order to reduce the complexity and make evolution possible.
 
