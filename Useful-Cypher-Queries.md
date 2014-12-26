@@ -5,3 +5,6 @@ To get the most connected statements between the two users:
 To get the most connected statements for only one user (the ones who share the most concepts):
 
      MATCH (u1:User{name:"user_name"}), (s1:Statement), s1-[:BY]->u1 WITH DISTINCT s1,u1 MATCH (s2:Statement), s2-[:BY]->u1, p=s1<-[:OF]-c-[:OF]->s2 WHERE s1 <> s2 WITH DISTINCT count(p) AS paths, s1, s2 RETURN s1,s2,paths ORDER BY paths DESC;
+
+
+Important: Cypher doesn't like when there's extra elements to reiterate (so always use `DISTINCT`) and also if there is a request for a property that doesn't exist it's likely to not perform the request. 
