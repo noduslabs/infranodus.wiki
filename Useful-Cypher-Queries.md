@@ -8,3 +8,8 @@ To get the most connected statements for only one user (the ones who share the m
 
 
 Important: Cypher doesn't like when there's extra elements to reiterate (so always use `DISTINCT`) and also if there is a request for a property that doesn't exist it's likely to not perform the request. 
+
+
+Add context property to :AT relations
+
+`MATCH (u:User{uid:"b9745f70-a13f-11e3-98c5-476729c16049"}), ctx-[:BY]->u, c-[rel:AT]->ctx WITH DISTINCT rel, ctx SET rel.context = ctx.uid;`
