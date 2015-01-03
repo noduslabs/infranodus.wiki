@@ -114,4 +114,18 @@ To edit (make it more often, for example):
 
     crontab -e
 
+Alternatively: install `forever.js` and then launch the app with it.
+
+
+### 6. Additional Software
+
+PhantomJS may be needed to be installed. In this case, download it from 
+http://phantomjs.org/download.html
+
+and then use the installation instructions on:
+http://docs.webfaction.com/software/home-install.html?highlight=install%20from%20source#installing-software-from-source
+
+and once it's installed, add it's path to the $PATH variable:
+`export PATH=$HOME/phantomjs-1.9.8-linux-x86_64/bin:$PATH`
+
 
