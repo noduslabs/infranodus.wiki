@@ -131,3 +131,5 @@ and once it's installed, add it's path to the $PATH variable:
 
 This should be done by editing your `~/.bashrc` e.g. `nano ~/.bashrc` and adding the string above to the `PATH=` string
 
+Then restart config by `$ source ~/.bashrc`
+
