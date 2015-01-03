@@ -126,6 +126,8 @@ and then use the installation instructions on:
 http://docs.webfaction.com/software/home-install.html?highlight=install%20from%20source#installing-software-from-source
 
 and once it's installed, add it's path to the $PATH variable:
+
 `export PATH=$HOME/phantomjs-1.9.8-linux-x86_64/bin:$PATH`
 
+This should be done by editing your `~/.bashrc` e.g. `nano ~/.bashrc` and adding the string above to the `PATH=` string
 
