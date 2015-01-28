@@ -111,3 +111,7 @@ Should be directed towards the flow, not towards the wall or a solution that is 
 
 Sometimes crutches might be used to hold the code together. However, at a certain degree of complexity they won't work anymore. Which means that one either has to stop implementing new features or do a rewrite of the function that crutches were achieving, in order to reduce the complexity and make evolution possible.
 
+
+### Dependencies
+
+Some applications depend on other applications to work and even though it might be not so obvious at first, updating those dependencies may also positively affect the process and resolve some issues.
