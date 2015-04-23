@@ -116,6 +116,8 @@ To edit (make it more often, for example):
 
 Alternatively: install `forever.js` and then launch the app with it.
 
+`nohup forever app.js > logs &`
+
 
 ### 6. Additional Software
 
