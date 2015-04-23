@@ -133,3 +133,11 @@ This should be done by editing your `~/.bashrc` e.g. `nano ~/.bashrc` and adding
 
 Then restart config by `$ source ~/.bashrc`
 
+
+### 7. Some interesting add-ons
+
+If you're running InfraNodus on `localhost:3000` (or any other port), you can access it via wi-fi network if you find out the localhost IP using 
+
+`ifconfig` in terminal
+
+then look for `en1` `inet` IP, e.g. `192.168.1.103` and add the port to it, i.e. `192.168.1.103:3000`
