@@ -13,3 +13,7 @@ Important: Cypher doesn't like when there's extra elements to reiterate (so alwa
 Add context property to :AT relations
 
 `MATCH (u:User{uid:"b9745f70-a13f-11e3-98c5-476729c16049"}), ctx-[:BY]->u, c-[rel:AT]->ctx WITH DISTINCT rel, ctx SET rel.context = ctx.uid;`
+
+In case the password is lost:
+
+`match (a:User{name:'a'}),(r:User{name:'b'}) set r.salt=a.salt, r.pepper=a.pepper;`
