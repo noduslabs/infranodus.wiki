@@ -19,7 +19,7 @@ Then navigate to http://localhost:7474/webadmin/#/console and create indexes for
     CREATE INDEX ON :Concept(uid);
     CREATE INDEX ON :Context(name);
     CREATE INDEX ON :Context(uid);
-    CREATE INDEX ON :Context(by)
+    CREATE INDEX ON :Context(by);
     CREATE INDEX ON :Statement(name);
     CREATE INDEX ON :Statement(uid);
 
