@@ -142,3 +142,26 @@ As the final step, log in your SSH and add a user for your app (so it's not the 
 To check if the user was added:
 
      curl --user username:password http://localhost:7474/auth/list -u admin_username:admin_password
+
+
+### Updating Your Neo4J Database
+
+It might happen you're running the version `2.0.x` of Neo4J and you want to upgrade it to `3.x`. Upgrade guide on Neo4J site says that you should first upgrade to the latest stable version of your branch, so in that case it would be `2.0.4`.
+
+In order to do that, download the package on Neo4J site, copy it into the same folder where you have `2.0.x` installed. 
+
+Make sure `neo4j status` your Neo4J is not running.
+
+Copy the files (including `graph.db` folder) from the `data` folder of the old version into the `data` folder of the new version.
+
+Make sure you also copy the custom settings from the `conf` folder, especially those files: `neo4j.properties` and `neo4j-server.properties`. Do not forget to copy authentication settings if you had them set up. Also copy any settings from `neo4j-wrapper.conf`.
+
+Then go to the `plugins` folder and copy the plugins to the new Neo4J version. 
+
+Finally, check your `$PATH` variables and change the symlinks to the new database: `sudo ln -hfs /usr/local/Cellar/neo4j/neo4j-community-2.0.4/bin/neo4j neo4j`. Do this also for `neo4j-install` and `neo4j-shell`.
+
+Run `neo4j start`. The database should upgrade itself. You can check which version you're running at `http://localhost:7474/db/manage/server/version`
+
+Once you check the integrity of your database and make sure it works well you can proceed to upgrade it to version 3. The process is supposed to be automatic, but you will need to make sure you keep an eye on your settings, etc.
+
+
