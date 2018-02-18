@@ -45,4 +45,10 @@ Directory size:
 Copy a file from the server to the local machine:
 `scp -r your_username@remotehost.edu:backups/ /some/local/directory`
 
+See paths:
+`$PATH`
+
+See symlink 
+`whereis java`
+
 
