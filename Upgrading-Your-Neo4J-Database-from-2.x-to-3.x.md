@@ -2,7 +2,7 @@
 
 It might happen you're running the version `2.0.x` of Neo4J and you want to upgrade it to `3.x`. Upgrade guide on Neo4J site says that you should first upgrade to the latest stable version of your branch, so in that case it would be `2.0.4`.
 
-This, however, does not always work and I spent several hours trying to figure this problem out. Nobody from Neo4J has ever really helped — perhaps you have to be a paying customer for them to bother. In any case, it might make more sense to upgrade to the latest stable version of 2.x release, bypassing the minor releases. The latest stable release is `2.3.8` which should be available for a download here: https://neo4j.com/download-thanks/?edition=community&release=2.3.8&flavour=unix (no direct link on Neo4J site because they don't really care). So download that one and follow the steps below.
+This, however, does not always work and I spent several hours trying to figure this problem out. Nobody from Neo4J has ever really helped — perhaps you have to be a paying customer for them to bother. In any case, it might make more sense to upgrade to the latest stable version of 2.x release, bypassing the minor releases. The latest stable release is `2.3.8` which should be available for a download here: https://neo4j.com/download-thanks/?edition=community&release=2.3.8&flavour=unix (no direct link on Neo4J site because they don't really care). So download that one and follow the steps below (also described at http://neo4j.com/docs/2.3.8/deployment-upgrading.html).
 
 In order to do that, download the package on Neo4J site, copy it into the same folder where you have `2.0.x` installed. 
 
