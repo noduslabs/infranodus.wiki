@@ -48,5 +48,28 @@ The migrating process will (hopefully) start.
 
 Once it is done, check your DB on `http://localhost:7474` 
 
+## Adding Automatic Relationship Indexes in Neo4J 3.x ##
+The nodes are automatically indexed. However, the relationships are not.
+
+In order to index them manually we need to add the relevant APOC plugin for Neo4J.
+
+Once it's set up, we need to run
+
+`MATCH ()-[r:TO]->()
+CALL apoc.index.addRelationship(r,['user'])
+RETURN count(*)`
+
+To set up indexes on all :TO relationships `user` property
+
+And then change the `START` queries 
+
+from
+
+`START rel=relationship:relationship_auto_index(user='userid') WHERE TYPE(rel)='TO' WITH DISTINCT rel MATCH (ctx:Context) WHERE rel.context = ctx.uid AND (ctx.name="neo4j3" ) RETURN DISTINCT STARTNODE(rel).uid AS source_id, STARTNODE(rel).name AS source_name, ENDNODE(rel).uid AS target_id, ENDNODE(rel).name AS target_name, rel.uid AS edge_id, ctx.name AS context_name, rel.statement AS statement_id, rel.weight AS weight;`
+
+to
+
+`CALL apoc.index.relationships('TO','user:15229100-b20e-11e3-80d3-6150cb20a1b9') YIELD rel, start, end
+WITH DISTINCT rel, start, end MATCH (ctx:Context) WHERE rel.context = ctx.uid AND (ctx.name="neo4j3" ) RETURN DISTINCT start.uid AS source_id, start.name AS source_name, end.uid AS target_id, end.name AS target_name, rel.uid AS edge_id, ctx.name AS context_name, rel.statement AS statement_id, rel.weight AS weight;`
 
 
