@@ -1,8 +1,12 @@
-### Upgrading Your Neo4J Database from 2.x to 3.x
+### Upgrading Your Neo4J Database from the latest 2.0.x release to the latest 2.x release
+
+Neo4J claims they tried to make the upgrade process as smooth as possible, but it's simply not true. They should have really written it's a real pain-in-the-ass and they didn't bother to make it any easier. Hopefully with the advice below it won't take you as long as it took me to do it as there's nobody from Neo4J who's going to help you with this.
 
 It might happen you're running the version `2.0.x` of Neo4J and you want to upgrade it to `3.x`. Upgrade guide on Neo4J site says that you should first upgrade to the latest stable version of your branch, so in that case it would be `2.0.4`.
 
-This, however, does not always work and I spent several hours trying to figure this problem out. Nobody from Neo4J has ever really helped — perhaps you have to be a paying customer for them to bother. In any case, it might make more sense to upgrade to the latest stable version of 2.x release, bypassing the minor releases. The latest stable release is `2.3.8` which should be available for a download here: https://neo4j.com/download-thanks/?edition=community&release=2.3.8&flavour=unix (no direct link on Neo4J site because they don't really care). So download that one and follow the steps below (also described at http://neo4j.com/docs/2.3.8/deployment-upgrading.html).
+This, however, does not work and I spent several days trying to figure this out. Nobody from Neo4J has ever really helped — perhaps you have to be a paying customer for them to bother. In any case, it might make more sense to upgrade to the latest stable version of 2.x release, bypassing the minor releases. 
+
+The latest stable 2.x release is `2.3.8` which should be available for a download here: https://neo4j.com/download-thanks/?edition=community&release=2.3.8&flavour=unix (no direct link on Neo4J site because they don't really care). So download that one and follow the steps below (also described at http://neo4j.com/docs/2.3.8/deployment-upgrading.html).
 
 In order to do that, download the package on Neo4J site, copy it into the same folder where you have `2.0.x` installed. 
 
@@ -10,14 +14,39 @@ Make sure `neo4j status` your Neo4J is not running.
 
 Copy the files (including `graph.db` folder) from the `data` folder of the old version into the `data` folder of the new version.
 
-Make sure you also copy the custom settings from the `conf` folder, especially those files: `neo4j.properties` and `neo4j-server.properties`. Do not forget to copy authentication settings if you had them set up. Also copy any settings from `neo4j-wrapper.conf`.
+Make sure you also copy the custom settings from the `conf` folder, especially those files: `neo4j.properties` and `neo4j-server.properties`. Also copy any settings from `neo4j-wrapper.conf`.
 
-*Do not* go to the `plugins` folder and copy the plugins to the new Neo4J version. Instead, copy the latest precompiled plugin for your version of Neo4J at https://github.com/neo4j-contrib/authentication-extension/tree/2.0 and copy it there.
+If you had an authentication plugin set up and you're upgrading to 2.0.x or 2.1.x then you can download the compiled JARs at https://github.com/neo4j-contrib/authentication-extension/tree/2.0 and copy it there.
+If you're upgrading to 2.3.x Neo4J has its own authentication, so you would need to forget about your auth plugins and remove those settings from the .conf files above and instead use the Neo4J authentication functionality. You will either need to change user/password in Neo4J (e.g. via their browser interface or the shell) or if you're testing the upgrade on your local machine just change the user/password to `neo4j/neo4j` (the default setting).
 
 Finally, check your `$PATH` variables and change the symlinks to the new database: `sudo ln -hfs /usr/local/Cellar/neo4j/neo4j-community-2.0.4/bin/neo4j neo4j`. Do this also for `neo4j-install` and `neo4j-shell`.
 
-Run `neo4j start`. The database should upgrade itself. You can check which version you're running at `http://localhost:7474/db/manage/server/version`
+Run `neo4j start`. The database should upgrade itself if you uncommented the parameter store_upgrade in the conf file. You can check which version you're running at `http://localhost:7474/db/manage/server/version`
 
-Once you check the integrity of your database and make sure it works well you can proceed to upgrade it to version 3. The process is supposed to be automatic, but you will need to make sure you keep an eye on your settings, etc.
+
+### Upgrading Your Neo4J Database from the latest 2.x release to 3.x
+
+Once you installed the latest 2.x release Once you check the integrity of your 2.x database and make sure it works well you can proceed to upgrade it to version 3. The process is supposed to be automatic, but you will need to make sure you keep an eye on your settings, etc.
+
+The upgrade process is supposed to be straighforward as described on http://neo4j.com/docs/operations-manual/3.3/upgrade/deployment-upgrading/ 
+
+However, it doesn't work. 
+
+First of all, avoid using the automatic settings migration tool — it sucks. It creates some files you don't need and Neo4J doesn't even start in that case. It took me a while to figure it out, so don't repeat the same mistake.  Unfortunately you'll have to copy the settings manually as the folks from Neo4J didn't really care to make the upgrade process automatic. By the way if you decide to use this settings migration tool it won't work on Java 7 so you might have to install Java 8. 
+
+Once you did that, you need to use their database import tool to copy the DB. Use the following:
+
+`/usr/local/Cellar/neo4j/neo4j-community-3.3.3/bin/neo4j-admin import --mode=database --database=graph.db --from=/usr/local/Cellar/neo4j/neo4j-community-2.3.8/data/graph.db` (the first is your current neo4j path, the second is your latest stable 2.x Neo4J release)
+
+It will take a while and your database should hopefully be copied.
+
+Then go to `conf/neo4j.conf` and uncomment (activate) `dbms.allow_upgrade=true`
+
+Then run `neo4j console`
+
+The migrating process will (hopefully) start. 
+
+Once it is done, check your DB on `http://localhost:7474` 
+
 
 
