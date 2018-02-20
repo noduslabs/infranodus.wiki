@@ -53,15 +53,16 @@ The nodes are automatically indexed. However, the relationships are not. This us
 
 In order to index them manually we need to add the relevant APOC plugin for Neo4J and set triggers up. (Download the `jar` file into the plugin folder and restart database).
 
-Once it's set up, we need to run
+InfraNodus relies on relationship property query to speed up complex requests. Therefore, we need to index the following properties on relationships: `user`, `statement`, `context` and `gapscan`. We do this by running this on Neo4J (browser or shell) — Note, it might take lots of memory resources to index all the relationships (e.g. if you have millions) so an option could be to do it on a development server and then copy the database back to the production.
 
-`MATCH ()-[r:TO]->()
-CALL apoc.index.addRelationship(r,['user'])
-RETURN count(*)`
+`MATCH ()-[r]->() CALL apoc.index.addRelationship(r,['user','context','statement','gapscan']) RETURN count(*);`
 
-To set up indexes on all :TO relationships `user` property
+Check if the indices were created (should be 5 different indices each with the name that corresponds to the type of relationship `IN`, `TO`, `BY`, `OF`, `AT`.
 
-And then change the `START` queries (if you have them)
+`CALL apoc.index.list();`
+
+
+Then you need to change the `START` queries (if you have them)
 
 from something like 
 
@@ -78,8 +79,8 @@ Finally, add the following into `neo4j.conf` file:
 
 Then run the following query (may have to be adjusted depending on your datastructure):
 
-`CALL apoc.trigger.add('Index-TO-Relationships',"UNWIND {createdRelationships} AS r   
-MATCH ()-[r:TO]->() CALL apoc.index.addRelationship(r,['user']) RETURN count(*)", {phase:'after'})`
+`CALL apoc.trigger.add('RELATIONSHIP_INDEX',"UNWIND {createdRelationships} AS r   
+MATCH ()-[r]->() CALL apoc.index.addRelationship(r,['user','context','statement','gapscan']) RETURN count(*)", {phase:'after'})`
 
 And check if the automatic index was added:
 
