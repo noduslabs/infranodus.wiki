@@ -77,10 +77,22 @@ Finally, add the following into `neo4j.conf` file:
 
 `apoc.trigger.enabled=true` to enable triggers.
 
-Then run the following query (may have to be adjusted depending on your datastructure):
+Then run the following query (may have to be adjusted depending on your datastructure) to add a trigger that indexes all the relationships by 4 properties when they are added:
 
 `CALL apoc.trigger.add('RELATIONSHIP_INDEX',"UNWIND {createdRelationships} AS r   
 MATCH ()-[r]->() CALL apoc.index.addRelationship(r,['user','context','statement','gapscan']) RETURN count(*)", {phase:'after'})`
+
+Then run the following queries to add a trigger that indexes all the relationships when they are removed:
+
+`CALL apoc.trigger.add('RELATIONSHIP_INDEX_REMOVE_TO',"UNWIND {deletedRelationships} AS r MATCH ()-[r:TO]->() CALL apoc.index.removeRelationshipByName('TO',r) RETURN count(*)", {phase:'after'})
+
+CALL apoc.trigger.add('RELATIONSHIP_INDEX_REMOVE_AT',"UNWIND {deletedRelationships} AS r MATCH ()-[r:AT]->() CALL apoc.index.removeRelationshipByName('AT',r) RETURN count(*)", {phase:'after'})
+
+CALL apoc.trigger.add('RELATIONSHIP_INDEX_REMOVE_BY',"UNWIND {deletedRelationships} AS r MATCH ()-[r:BY]->() CALL apoc.index.removeRelationshipByName('BY',r) RETURN count(*)", {phase:'after'})
+
+CALL apoc.trigger.add('RELATIONSHIP_INDEX_REMOVE_OF',"UNWIND {deletedRelationships} AS r MATCH ()-[r:OF]->() CALL apoc.index.removeRelationshipByName('OF',r) RETURN count(*)", {phase:'after'})
+
+CALL apoc.trigger.add('RELATIONSHIP_INDEX_REMOVE_IN',"UNWIND {deletedRelationships} AS r MATCH ()-[r:IN]->() CALL apoc.index.removeRelationshipByName('IN',r) RETURN count(*)", {phase:'after'})`
 
 And check if the automatic index was added:
 
