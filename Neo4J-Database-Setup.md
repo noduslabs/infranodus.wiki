@@ -41,7 +41,9 @@ It should display something like:
 
 Add the first node by registering the first user.
 
-### Automatic indexing
+### Automatic indexing in Neo4J 2.x
+
+**IMPORTANT: Neo4J 3.x has a completely different way of handling indexing. You should follow [Neo4J 3.x index setup](https://github.com/noduslabs/infranodus/wiki/Setting-up-Automatic-Indexing-in-Neo4J-3.x) procedure.
 
 **Note: this is necessary only if you're running a large database and want to ensure it's faster**
 
@@ -122,6 +124,8 @@ The query below finds the statement by unique ID (s), finds all incoming and out
     DELETE s,rel,to,by,at;
 
 ### Securing Your Neo4J Database
+
+** This is relevant only for Neo4J 2.x. For Neo4J 3.x you need to use its internal auth tools (already included). Do not use this plugin for Neo4J 3.x
 
 You may want to secure your Neo4J database, so the access to it is available only with a login/password.
 
