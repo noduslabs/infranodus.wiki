@@ -93,7 +93,8 @@ Now that Java is installed and the app is there, let's install Neo4J. To quote W
 
 > 8. Start the neo4j server.
 
-(you might want to add /bin folder of neo4j into $PATH so it's easier to launch it.
+(you might want to add /bin folder of neo4j into $PATH so it's easier to launch it: 
+use `nano ~/.bashrc`, make fixes, then `source ~/.bashrc` and perhaps close and open the terminal window again)
 
 
 ### 5. Automatic App Relaunching
