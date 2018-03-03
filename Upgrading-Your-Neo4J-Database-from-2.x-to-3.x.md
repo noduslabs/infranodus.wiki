@@ -17,7 +17,16 @@ Copy the files (including `graph.db` folder) from the `data` folder of the old v
 Make sure you also copy the custom settings from the `conf` folder, especially those files: `neo4j.properties` and `neo4j-server.properties`. Also copy any settings from `neo4j-wrapper.conf`.
 
 If you had an authentication plugin set up and you're upgrading to 2.0.x or 2.1.x then you can download the compiled JARs at https://github.com/neo4j-contrib/authentication-extension/tree/2.0 and copy it there.
-If you're upgrading to 2.3.x Neo4J has its own authentication, so you would need to forget about your auth plugins and remove those settings from the .conf files above and instead use the Neo4J authentication functionality. You will either need to change user/password in Neo4J (e.g. via their browser interface or the shell) or if you're testing the upgrade on your local machine just change the user/password to `neo4j/neo4j` (the default setting).
+
+If you're upgrading to 2.3.x Neo4J has its own authentication, so you would need to forget about your auth plugins and remove those settings from the .conf files above and instead use the Neo4J authentication functionality. 
+
+You will either need to change user/password in Neo4J (e.g. via their browser interface or the shell) or if you're testing the upgrade on your local machine just change the user/password to `neo4j/neo4j` (the default setting).
+
+To change the password for the main `neo4j` user using shell use
+
+`curl -H "Content-Type: application/json" -XPOST -d '{"password":"ANY_NEW_PASSWORD"}' -u neo4j:neo4j http://localhost:27390/user/neo4j/password`
+
+
 
 Finally, check your `$PATH` variables and change the symlinks to the new database: `sudo ln -hfs /usr/local/Cellar/neo4j/neo4j-community-2.0.4/bin/neo4j neo4j`. Do this also for `neo4j-install` and `neo4j-shell`.
 
