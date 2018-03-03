@@ -38,10 +38,13 @@ You might want to make the first run with `neo4j console` just to see what's goi
 Run `neo4j start` or `neo4j start-no-wait` for Neo4J 2.3.x. The database should upgrade itself if you uncommented the parameter store_upgrade in the conf file. You can check which version you're running at `http://localhost:7474/db/manage/server/version`
 
 There might be RAM memory issues if you're upgrading from 2.0.x to 2.3.x. In this case modify the following parameters in conf files:
+
 `dbms.memory.pagecache.size=256m`
-and 
-    dbms.memory.heap.initial_size=512m`
-    dbms.memory.heap.max_size=512m
+
+and
+ 
+    dbms.memory.heap.initial_size=256
+    dbms.memory.heap.max_size=256
 
 
 
