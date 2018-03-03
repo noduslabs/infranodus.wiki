@@ -26,6 +26,10 @@ To change the password for the main `neo4j` user using shell use
 
 `curl -H "Content-Type: application/json" -XPOST -d '{"password":"ANY_NEW_PASSWORD"}' -u neo4j:neo4j http://localhost:27390/user/neo4j/password`
 
+You could then check which database you're running (plus if your user/password was set):
+
+`curl -i -H "Accept: application/json" -H "Content-Type: application/json" -X GET  -u neo4j:ANY_NEW_PASSWORD http://localhost:27390/db/manage/server/version`
+
 
 
 Finally, check your `$PATH` variables and change the symlinks to the new database: `sudo ln -hfs /usr/local/Cellar/neo4j/neo4j-community-2.0.4/bin/neo4j neo4j`. Do this also for `neo4j-install` and `neo4j-shell`.
