@@ -21,6 +21,8 @@ If you're upgrading to 2.3.x Neo4J has its own authentication, so you would need
 
 Finally, check your `$PATH` variables and change the symlinks to the new database: `sudo ln -hfs /usr/local/Cellar/neo4j/neo4j-community-2.0.4/bin/neo4j neo4j`. Do this also for `neo4j-install` and `neo4j-shell`.
 
+You might want to make the first run with `neo4j console` just to see what's going on. 
+
 Run `neo4j start`. The database should upgrade itself if you uncommented the parameter store_upgrade in the conf file. You can check which version you're running at `http://localhost:7474/db/manage/server/version`
 
 
