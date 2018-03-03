@@ -31,12 +31,18 @@ You could then check which database you're running (plus if your user/password w
 `curl -i -H "Accept: application/json" -H "Content-Type: application/json" -X GET  -u neo4j:ANY_NEW_PASSWORD http://localhost:27390/db/manage/server/version`
 
 
-
 Finally, check your `$PATH` variables and change the symlinks to the new database: `sudo ln -hfs /usr/local/Cellar/neo4j/neo4j-community-2.0.4/bin/neo4j neo4j`. Do this also for `neo4j-install` and `neo4j-shell`.
 
-You might want to make the first run with `neo4j console` just to see what's going on. 
+You might want to make the first run with `neo4j console` just to see what's going on the first time you start it. 
 
-Run `neo4j start`. The database should upgrade itself if you uncommented the parameter store_upgrade in the conf file. You can check which version you're running at `http://localhost:7474/db/manage/server/version`
+Run `neo4j start` or `neo4j start-no-wait` for Neo4J 2.3.x. The database should upgrade itself if you uncommented the parameter store_upgrade in the conf file. You can check which version you're running at `http://localhost:7474/db/manage/server/version`
+
+There might be RAM memory issues if you're upgrading from 2.0.x to 2.3.x. In this case modify the following parameters in conf files:
+`dbms.memory.pagecache.size=256m`
+and 
+    dbms.memory.heap.initial_size=512m`
+    dbms.memory.heap.max_size=512m
+
 
 
 ### Upgrading Your Neo4J Database from the latest 2.x release to 3.x
