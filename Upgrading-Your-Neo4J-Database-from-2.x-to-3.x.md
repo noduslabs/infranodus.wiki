@@ -54,21 +54,31 @@ Once you installed the latest 2.x release Once you check the integrity of your 2
 
 The upgrade process is supposed to be straighforward as described on http://neo4j.com/docs/operations-manual/3.3/upgrade/deployment-upgrading/ 
 
-However, it doesn't work. 
+However, it doesn't work to the fullest extent. 
 
 First of all, avoid using the automatic settings migration tool — it sucks. It creates some files you don't need and Neo4J doesn't even start in that case. It took me a while to figure it out, so don't repeat the same mistake.  Unfortunately you'll have to copy the settings manually as the folks from Neo4J didn't really care to make the upgrade process automatic. By the way if you decide to use this settings migration tool it won't work on Java 7 so you might have to install Java 8. 
 
+Follow the procedures in the link above to transfer your settings manually.
+
 Once you did that, you need to use their database import tool to copy the DB. Use the following:
 
-`/usr/local/Cellar/neo4j/neo4j-community-3.3.3/bin/neo4j-admin import --mode=database --database=graph.db --from=/usr/local/Cellar/neo4j/neo4j-community-2.3.8/data/graph.db` (the first is your current neo4j path, the second is your latest stable 2.x Neo4J release)
+`/usr/local/Cellar/neo4j/neo4j-community-3.3.3/bin/neo4j-admin import --mode=database --database=graph.db --from=/usr/local/Cellar/neo4j/neo4j-community-2.3.8/data/graph.db/` (the first is your current neo4j path, the second is your latest stable 2.x Neo4J release)
 
-It will take a while and your database should hopefully be copied.
+It will take a while and your database should hopefully be copied. Verify.
 
 Then go to `conf/neo4j.conf` and uncomment (activate) `dbms.allow_upgrade=true`
 
-Then run `neo4j console`
+Then change the path to your `neo4j` in `.bashrc` file: 
+
+`nano ~/.bashrc`
+
+change 2.3.8 or whatever version you used to 3.3.3
+
+Close the file, just in case `source ~/.bashrc` and just in case quit and start terminal again. Verify your `$PATH` variable to make sure you point to the new version of `neo4j`. 
+
+Then run `neo4j console` (or just in case to make sure you start the right version `path/to/your/neo4j/neo4j console`
 
 The migrating process will (hopefully) start. 
 
-Once it is done, check your DB on `http://localhost:7474` 
+Once it is done, check your DB on `http://localhost:7474` (or any port you set up on your hosting)
 
