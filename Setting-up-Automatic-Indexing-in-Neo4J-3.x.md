@@ -5,9 +5,26 @@ In order to index them manually we need to add the relevant APOC plugin for Neo4
 https://github.com/neo4j-contrib/neo4j-apoc-procedures
 (Download the `jar` file into the plugin folder and restart database).
 
-InfraNodus relies on relationship property query to speed up complex requests. Therefore, we need to index the following properties on relationships: `user`, `statement`, `context` and `gapscan`. We do this by running this on Neo4J (browser or shell) — Note, it might take lots of memory resources to index all the relationships (e.g. if you have millions) so an option could be to do it on a development server and then copy the database back to the production.
+InfraNodus relies on relationship property query to speed up complex requests. Therefore, we need to index the following properties on relationships: `user`, `statement`, `context` and `gapscan`. We do this by running this on Neo4J (browser or shell) 
+
+— Note, it might take lots of memory resources to index all the relationships (e.g. if you have millions) so an option could be to do it on a development server and then copy the database back to the production.
 
 `MATCH ()-[r]->() CALL apoc.index.addRelationship(r,['user','context','statement','gapscan']) RETURN count(*);`
+
+or if the above doesn't run well (after playing around with memory settings in `neo4j.conf`) try
+
+`MATCH ()-[r:BY]->() CALL apoc.index.addRelationshipByName('BY',r,['user','context','statement','gapscan']) RETURN count(*); `
+
+`MATCH ()-[r:AT]->() CALL apoc.index.addRelationshipByName('AT',r,['user','context','statement','gapscan']) RETURN count(*);`
+
+`MATCH ()-[r:IN]->() CALL apoc.index.addRelationshipByName('IN',r,['user','context','statement','gapscan']) RETURN count(*);`
+
+`MATCH ()-[r:OF]->() CALL apoc.index.addRelationshipByName('OF',r,['user','context','statement','gapscan']) RETURN count(*);`
+
+`MATCH ()-[r:TO]->() CALL apoc.index.addRelationshipByName('TO',r,['user','context','statement','gapscan']) RETURN count(*);`
+
+   
+ 
 
 Check if the indices were created (should be 5 different indices each with the name that corresponds to the type of relationship `IN`, `TO`, `BY`, `OF`, `AT`.
 
