@@ -23,7 +23,6 @@ or if the above doesn't run well (after playing around with memory settings in `
 
 `MATCH ()-[r:TO]->() CALL apoc.index.addRelationshipByName('TO',r,['user','context','statement','gapscan']) RETURN count(*);`
 
-   
  
 
 Check if the indices were created (should be 5 different indices each with the name that corresponds to the type of relationship `IN`, `TO`, `BY`, `OF`, `AT`.
@@ -54,6 +53,12 @@ Then run the following query (may have to be adjusted depending on your datastru
 
 `CALL apoc.trigger.add('RELATIONSHIP_INDEX',"UNWIND {createdRelationships} AS r   
 MATCH ()-[r]->() CALL apoc.index.addRelationship(r,['user','context','statement','gapscan']) RETURN count(*)", {phase:'after'})`
+
+or if the above is not working, separately for each:
+
+`CALL apoc.trigger.add('RELATIONSHIP_INDEX_ADD_TO',"UNWIND {createdRelationships} AS r MATCH ()-[r:TO]->() CALL apoc.index.addRelationshipByName('TO',r,['user','context','statement','gapscan']) RETURN count(*)", {phase:'after'})`
+
+AT, BY, OF, IN
 
 Then run the following queries to add a trigger that indexes all the relationships when they are removed:
 
