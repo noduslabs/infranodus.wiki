@@ -30,6 +30,10 @@ Check if the indices were created (should be 5 different indices each with the n
 
 `CALL apoc.index.list();`
 
+And check if they are working, e.g.
+
+`CALL apoc.index.relationships('TO','user:15229100-b20e-11e3-80d3-6150cb20a1b9') YIELD rel WITH rel RETURN count(*)`
+
 
 Then you need to change the `START` queries (if you have them)
 
