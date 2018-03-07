@@ -82,3 +82,6 @@ The migrating process will (hopefully) start.
 
 Once it is done, check your DB on `http://localhost:7474` (or any port you set up on your hosting)
 
+The next step is to install `APOC` tools and to port your automatic indexes from Neo4J 2.x to Neo4J 3.x otherwise InfraNodus will not work properly.
+
+Here's a description of how you can do that: https://github.com/noduslabs/infranodus/wiki/Setting-up-Automatic-Indexing-in-Neo4J-3.x
