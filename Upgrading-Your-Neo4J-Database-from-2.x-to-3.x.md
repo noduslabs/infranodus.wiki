@@ -92,3 +92,44 @@ If you want to use your web browser to access Neo4J remotely, you will need to e
 The next step is to install `APOC` tools and to port your automatic indexes from Neo4J 2.x to Neo4J 3.x otherwise InfraNodus will not work properly.
 
 Here's a description of how you can do that: https://github.com/noduslabs/infranodus/wiki/Setting-up-Automatic-Indexing-in-Neo4J-3.x
+
+
+### Some notes on Neo4J settings on hosting, e.g. WebFaction
+
+In order to be able to access Neo4J through your browser remotely, you would need to first open the Neo4J ports on your server.
+
+If you're using WebFaction, you need to set new Static applications that point to ports, then open those ports, and write down the IP and the ports used. 
+
+Then you need to add the settings in `neo4j.conf`:
+
+`dbms.connectors.default_listen_address=0.0.0.0`
+(you need to put your external IP there) 
+
+`dbms.connector.bolt.enabled=true`
+
+`dbms.connector.bolt.listen_address=:11111`
+(where 1111 is the address you get
+
+You would also need to uncommend this for http and https ports:
+`dbms.connector.http.listen_address=:222222`
+
+(if it's different than the default 7474)
+
+Mind you, once you activate that you will only be able to access your database with `cypher-shell` if you start it like this:
+
+`cypher-shell -a bolt://0.0.0.0:11111`
+
+where 0.0.0.0 is your external IP address and 11111 is your port.
+
+**HOWEVER**
+
+then if you want InfraNodus to run, you need to comment 
+
+`# dbms.connectors.default_listen_address=0.0.0.0`
+
+and
+
+`# dbms.connector.bolt.listen_address=:11111`
+
+Otherwise `localhost` won't work and if the port is uncommented you will not be able to connect through the default bolt port.
+
