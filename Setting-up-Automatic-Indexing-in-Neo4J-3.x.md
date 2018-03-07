@@ -1,7 +1,9 @@
 ## Adding Automatic Relationship Indexing in Neo4J 3.x ##
 The nodes are automatically indexed. However, the relationships are not. This used to be possible in Neo4J 2.x but not in Neo4J 3.
 
-In order to index them manually we need to add the relevant APOC plugin for Neo4J and set triggers up. (Download the `jar` file into the plugin folder and restart database).
+In order to index them manually we need to add the relevant APOC plugin for Neo4J and set triggers up. 
+https://github.com/neo4j-contrib/neo4j-apoc-procedures
+(Download the `jar` file into the plugin folder and restart database).
 
 InfraNodus relies on relationship property query to speed up complex requests. Therefore, we need to index the following properties on relationships: `user`, `statement`, `context` and `gapscan`. We do this by running this on Neo4J (browser or shell) — Note, it might take lots of memory resources to index all the relationships (e.g. if you have millions) so an option could be to do it on a development server and then copy the database back to the production.
 
