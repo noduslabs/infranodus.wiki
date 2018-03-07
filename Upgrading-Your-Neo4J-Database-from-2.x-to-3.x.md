@@ -87,6 +87,8 @@ Use the instructions here: https://neo4j.com/docs/operations-manual/current/refe
 
 Basically you first need to change the default password of the database from `neo4j/neo4j` to something a bit more protected. Then you need to create the new user for your (InfraNodus) app (using the instructions above through `cypher-shell`)
 
+If you want to use your web browser to access Neo4J remotely, you will need to enable those ports on your machine / hosting provider (in Webfaction you need to create a new Custom app with an open port), then you need to enable those ports (and `bolt` connections) in your `neo4j.conf` file.
+
 The next step is to install `APOC` tools and to port your automatic indexes from Neo4J 2.x to Neo4J 3.x otherwise InfraNodus will not work properly.
 
 Here's a description of how you can do that: https://github.com/noduslabs/infranodus/wiki/Setting-up-Automatic-Indexing-in-Neo4J-3.x
