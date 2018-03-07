@@ -82,6 +82,11 @@ The migrating process will (hopefully) start.
 
 Once it is done, check your DB on `http://localhost:7474` (or any port you set up on your hosting)
 
+The next step is to set up users correctly. 
+Use the instructions here: https://neo4j.com/docs/operations-manual/current/reference/user-management-community-edition/
+
+Basically you first need to change the default password of the database from `neo4j/neo4j` to something a bit more protected. Then you need to create the new user for your (InfraNodus) app (using the instructions above through `cypher-shell`)
+
 The next step is to install `APOC` tools and to port your automatic indexes from Neo4J 2.x to Neo4J 3.x otherwise InfraNodus will not work properly.
 
 Here's a description of how you can do that: https://github.com/noduslabs/infranodus/wiki/Setting-up-Automatic-Indexing-in-Neo4J-3.x
