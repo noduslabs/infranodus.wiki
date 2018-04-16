@@ -1,12 +1,32 @@
-To install node lemmer you might need to download it from https://github.com/grachev/node-lemmer, copy the files inside node-lemmer-master to node_modeles/node-lemmer folder (overwrite), and then run `npm install node-lemmer` in node_modules.
+To install InfraNodus, to go the folder on your server / computer where you would like to install it:
+
+`git init`
+
+To initiate a new Git Repo
+
+then 
+
+`git remote add origin https://github.com/noduslabs/infranodus` 
+
+to add this repo as your remote/origin
+
+then
+
+`git pull origin master`
+
+to pull all the files into your local/master branch
+
+then 
+
+`git commit -a -m 'initial commit'`
+
+(if needed, to save everything)
+
+Then you will need to 
+
+1. rename config.json and set the right server parameters
+2. run `npm install` to add the node modules needed
+3. install Neo4J database (community edition and initiate it)
+4. use `pm2` tool to run InfraNodus on your server
 
 
-LiveChat (or any other stats/javascript) install so it shows only on big screens - add to `views/statsbelow.ejs`
-
-```javascript
-          <script type="text/javascript">
-if (matchMedia('only screen and (min-width: 900px)').matches) {
-           // Code here
-}
-        </script>
-```
