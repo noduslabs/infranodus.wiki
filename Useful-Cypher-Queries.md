@@ -28,3 +28,24 @@ This shows betweenness centrality for nodes added by user in context (need Graph
 This shows pagerank:
 
 `CALL algo.pageRank.stream('MATCH (u:User{uid:"0ee14110-426a-11e8-9d67-e79789c69fd7"}), (ctx:Context{name:"news180417"}), (u)<-[:BY]-(c:Concept)-[:AT]->(ctx) RETURN DISTINCT id(c) as id', 'CALL apoc.index.relationships("TO","user:0ee14110-426a-11e8-9d67-e79789c69fd7") YIELD rel, start, end WITH DISTINCT rel, start, end MATCH (ctx:Context) WHERE rel.context = ctx.uid AND (ctx.name="news180417" ) RETURN DISTINCT id(start) AS source, id(end) AS target', {graph:'cypher', iterations:5}) YIELD node, score;`
+
+
+Clustering:
+
+
+`CALL algo.triangleCount('MATCH (u:User{uid:"0ee14110-426a-11e8-9d67-e79789c69fd7"}), (ctx:Context{name:"french180418"}), (u)<-[:BY]-(c:Concept)-[:AT]->(ctx) RETURN DISTINCT id(c) as id', 'CALL apoc.index.relationships("TO","user:0ee14110-426a-11e8-9d67-e79789c69fd7") YIELD rel, start, end WITH DISTINCT rel, start, end MATCH (ctx:Context) WHERE rel.context = ctx.uid AND (ctx.name="french180418" ) RETURN DISTINCT id(start) AS source, id(end) AS target', {concurrency:4, write:false, graph:'cypher', clusteringCoefficientProperty:'coefficient'}) YIELD averageClusteringCoefficient;`
+
+
+
+Partitions (sets):
+
+`CALL algo.scc('MATCH (u:User{uid:"0ee14110-426a-11e8-9d67-e79789c69fd7"}), (ctx:Context{name:"news180417"}), (u)<-[:BY]-(c:Concept)-[:AT]->(ctx) RETURN DISTINCT id(c) as id', 'CALL apoc.index.relationships("TO","user:0ee14110-426a-11e8-9d67-e79789c69fd7") YIELD rel, start, end WITH DISTINCT rel, start, end MATCH (ctx:Context) WHERE rel.context = ctx.uid AND (ctx.name="news180417" ) RETURN DISTINCT id(start) AS source, id(end) AS target', {concurrency:4, write:false, graph:'cypher'}) YIELD setCount;`
+
+
+Louvain:
+
+`CALL algo.louvain('MATCH (u:User{uid:"0ee14110-426a-11e8-9d67-e79789c69fd7"}), (ctx:Context{name:"news180417"}), (u)<-[:BY]-(c:Concept)-[:AT]->(ctx) RETURN DISTINCT id(c) as id', 'CALL apoc.index.relationships("TO","user:0ee14110-426a-11e8-9d67-e79789c69fd7") YIELD rel, start, end WITH DISTINCT rel, start, end MATCH (ctx:Context) WHERE rel.context = ctx.uid AND (ctx.name="news180417" ) RETURN DISTINCT id(start) AS source, id(end) AS target', {concurrency:4, write:false, graph:'cypher'}) YIELD communityCount, nodes;`
+
+Connected components:
+
+`CALL algo.unionFind('MATCH (u:User{uid:"0ee14110-426a-11e8-9d67-e79789c69fd7"}), (ctx:Context{name:"news180417"}), (u)<-[:BY]-(c:Concept)-[:AT]->(ctx) RETURN DISTINCT id(c) as id', 'CALL apoc.index.relationships("TO","user:0ee14110-426a-11e8-9d67-e79789c69fd7") YIELD rel, start, end WITH DISTINCT rel, start, end MATCH (ctx:Context) WHERE rel.context = ctx.uid AND (ctx.name="news180417" ) RETURN DISTINCT id(start) AS source, id(end) AS target', {concurrency:4, write:false, graph:'cypher'}) YIELD setCount;`
