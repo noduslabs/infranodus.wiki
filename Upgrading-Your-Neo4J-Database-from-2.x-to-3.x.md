@@ -136,3 +136,38 @@ and
 
 Otherwise `localhost` won't work and if the port is uncommented you will not be able to connect through the default bolt port.
 
+
+### Neo4J backup
+
+If you have the enterprise edition you can use `neo4j-backup` tool in the live mode. See more in Neo4j docs on that.
+
+The community edition backup can only be performed in offline mode: e.g. you need to shut down Neo4J.
+
+To do that, go to the Neo4J folder in your system and type in 
+`neo4j stop`
+
+Check with 
+`neo4j status` 
+
+Then:
+
+`cd data/databases`
+
+`tar -zcf graph.db.tar.gz graph.db/`
+
+If your DB is big and you want to trace the progress add 
+`--checkpoint=10000 --checkpoint-action="echo=Hit %s checkpoint #%u"`
+
+Once that is done, verify if the file exists:
+
+`ls -l`
+
+and start the DB again
+
+`neo4j start`
+
+and copy the resulting file to your local machine or any other server, e.g. 
+
+`scp -r noduslabs@wf-xx-xx-xx-xx.webfaction.com:~/neo4j-community-x/data/databases/graph.db.tar.gz ~/Documents/Backups/`
+
+
