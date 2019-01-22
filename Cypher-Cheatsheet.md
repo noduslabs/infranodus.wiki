@@ -5,3 +5,13 @@ Add a new property to all the nodes:
 From StackOverflow:
 
 [find duplicate nodes](http://stackoverflow.com/questions/16818710/neo4j-find-all-nodes-with-matching-properties)
+
+Nice way to collect and unpack using `UNWIND`:
+
+```UNWIND $mentionsRelations as mention 
+   WITH mention
+   UNWIND mention.from as user
+   WITH collect(user) as us 
+   UNWIND us as uss
+   MATCH (u:User{name:uss.user}) 
+   RETURN u.uid;```
