@@ -15,3 +15,10 @@ Nice way to collect and unpack using `UNWIND`:
    UNWIND us as uss
    MATCH (u:User{name:uss.user}) 
    RETURN u.uid;```
+
+If the data structure is 
+
+```:params 
+  mentionsRelations: 
+   [ { from: [{user:'infranodus',concept:'apple'},{user:'noduslabs', to: 'mike'}]} , {from: [{user:'deemeetree'},{user:'admin'}] }]```
+
