@@ -99,6 +99,21 @@ use `nano ~/.bashrc`, make fixes, then `source ~/.bashrc` and perhaps close and 
 
 ### 5. Automatic App Relaunching
 
+Using `pm2` now.
+
+Install it on the server, then launch it
+
+     pm2 start app.js --log ~/.pm2/logs/infralog20190505.log
+
+To save all the log into one file for debugging. Sometimes PM2 doesn't write logs correctly. In that case 
+    
+    pm2 delete app
+
+And then restart
+
+
+##Old info##
+
 To make it possible that the app runs while you're not inside the shell, use forever for Node.Js or it's also possible to do it using WebFaction's own scripts. By default they launch hello-world, but if you edit the start script at 
 
      /home/your_username/webapps/your_nodejs_app/bin/start  
