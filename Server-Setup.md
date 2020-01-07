@@ -159,3 +159,26 @@ If you're running InfraNodus on `localhost:3000` (or any other port), you can ac
 `ifconfig` in terminal
 
 then look for `en1` `inet` IP, e.g. `192.168.1.103` and add the port to it, i.e. `192.168.1.103:3000`
+
+
+### 8. Automatic Reload
+
+If you want to make sure that InfraNodus and the Neo4J are always online, you might want to set up the automatic reload script.
+
+First, create a script called `checkdb`, can be in the `/bin` folder of your app (if you're hosted on WebFaction):
+
+```
+#!/bin/bash -l
+/home/path/neo4j-community-path/bin/neo4j start
+/home/path/webapps/your_infranodus_app/bin/pm2 start /home/path/webapps/your_infranodus_app/infranodus-seo/app.js
+```
+The first line restarts the Neo4J DB, the second line restarts the PM2 process.
+
+Then edit the crontab using `crontab -e` to add the following command:
+
+```
+* * * * * /home/deemeetree/webapps/keywordgraph/bin/checkdb
+```
+
+This will automatically load your `checkdb` script every minute. If Neo4J or PM2 process are already running it will not affect them in any way.
+
