@@ -33,7 +33,7 @@ If you don't stop the DB your backup will be incomplete.
 `du -h graph.db` 
 
 Then launch the `tar` command to archive the folder and all its contents:
-`tar -zcf graph.db.tar.gz graph.db/ --checkpoint=10000 --checkpoint-action="echo=Hit %s checkpoint #%u"
+`tar -zcf graph.db.tar.gz graph.db/ --checkpoint=10000 --checkpoint-action="echo=Hit %s checkpoint #%u"`
 
 In this command the `-zcf` flag says to zip all the contents of all the folders, then we have the file name, then the folder which should be archived. The `--checkpoint` flags just give us the feedback during the process, every 10000 bytes, so we know what's up and that the tar process is not stalled.
 
