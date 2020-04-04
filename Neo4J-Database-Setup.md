@@ -148,3 +148,15 @@ To check if the user was added:
      curl --user username:password http://localhost:7474/auth/list -u admin_username:admin_password
 
 
+
+Kill the database
+
+
+
+    $ neo4j stop
+    Stopping Neo4j Server [74949]........................ lots of dots ......
+
+
+still running.  Done asking nicely.
+
+    $ kill -9 74949
