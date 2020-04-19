@@ -184,6 +184,9 @@ Lists all existing users.
 
 Changed the password for the current user
 
-`CALL dbms.security.createUser('jane', 'abracadabra', true)`
+`CALL dbms.security.createUser('user_name', 'abracadabra')`
 
 Changes the password for any users
+
+You might have to finish with this:
+`CALL dbms.security.addRoleToUser('architect','user_name');`
