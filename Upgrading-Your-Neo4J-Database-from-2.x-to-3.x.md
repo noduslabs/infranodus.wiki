@@ -171,3 +171,19 @@ and copy the resulting file to your local machine or any other server, e.g.
 `scp -r noduslabs@wf-xx-xx-xx-xx.webfaction.com:~/neo4j-community-x/data/databases/graph.db.tar.gz ~/Documents/Backups/`
 
 
+### Setting Up Users ###
+
+For Neo4J 3.x versions you need to set up the users also:
+
+
+`CALL dbms.security.listUsers();`
+
+Lists all existing users.
+
+`CALL dbms.changePassword('new_pass');`
+
+Changed the password for the current user
+
+`CALL dbms.security.createUser('jane', 'abracadabra', true)`
+
+Changes the password for any users
