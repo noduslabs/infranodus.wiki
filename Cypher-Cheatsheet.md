@@ -31,6 +31,11 @@ Unwind Example:
 PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:Context) WITH COLLECT (DISTINCT ctx.uid) AS contexts UNWIND contexts AS ctxid MATCH (s:Statement)-[:IN]-(ctx:Context{uid:ctxid}) RETURN s;
 ```
 
+or
+
+```
+PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:Context) WITH COLLECT (DISTINCT ctx.uid) AS contexts UNWIND contexts AS ctxid MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(s:Statement), (s:Statement)-[:IN]->(ctx:Context{uid:ctxid}) RETURN s, ctx;
+```
 
 Set parameters:
 
