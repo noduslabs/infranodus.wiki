@@ -65,3 +65,7 @@ Even faster:
 ```
 PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:Context) WITH DISTINCT ctx MATCH (s:Statement)-[:IN]->(ctx) RETURN distinct s, ctx;
 ```
+
+```
+PROFILE UNWIND $contexts as context MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:Context{uid:context.id}) WITH DISTINCT ctx MATCH (s:Statement)-[:IN]->(ctx) RETURN distinct s, ctx;
+```
