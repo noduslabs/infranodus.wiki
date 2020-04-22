@@ -50,3 +50,7 @@ Interesting request with a call in the middle:
 ```
 PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:Context) WITH COLLECT (DISTINCT ctx.uid) AS contexts WITH 'context:('+apoc.text.join(contexts,' ')+')' as query CALL apoc.index.relationships('BY',query) YIELD rel RETURN rel;
 ```
+
+```
+PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:Context) WITH COLLECT (DISTINCT ctx.uid) AS contexts WITH 'context:('+apoc.text.join(contexts,' ')+')' as query CALL apoc.index.relationships('BY',query) YIELD rel, start, end WITH DISTINCT rel, start, end RETURN COLLECT (DISTINCT start) AS entries, rel.context;
+```
