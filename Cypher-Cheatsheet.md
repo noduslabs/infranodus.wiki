@@ -59,3 +59,9 @@ Faster:
 ```
 PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:Context) WITH COLLECT (DISTINCT ctx.uid) AS contexts MATCH (s:Statement)-[rel:BY]-(u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'}) WHERE rel.context IN contexts RETURN DISTINCT s;
 ```
+
+Even faster:
+
+```
+PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:Context) WITH DISTINCT ctx MATCH (s:Statement)-[:IN]->(ctx) RETURN distinct s, ctx;
+```
