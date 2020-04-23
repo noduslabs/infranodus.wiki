@@ -107,3 +107,8 @@ CALL apoc.index.relationships('TO',query)
 ...
 ```
 https://stackoverflow.com/questions/54372777/sending-parameters-to-apoc-in-cypher-neo4j
+
+Real application:
+```
+PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:Context) WITH COLLECT (DISTINCT ctx.uid) as contexts WITH 'context:('+apoc.text.join(contexts,' ')+')' AS query CALL apoc.index.relationships('BY',query) YIELD rel, start, end RETURN DISTINCT start, rel LIMIT 5;
+```
