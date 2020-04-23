@@ -149,7 +149,9 @@ Work in progress:
 
 ```
 PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'}), 
-(u)<-[:BY]-(ctx:Context) WHERE ctx.name='luas' 
+(u)<-[:BY]-(ctx:Context) WHERE ctx.name='fdafdsfdassqw'
 WITH COLLECT (DISTINCT ctx.uid) as contexts 
-CALL apoc.do.when(contexts IS NOT NULL, "WITH 'context:('+apoc.text.join(contexts,' ')+')' AS query RETURN query", 'RETURN "context:empty"', {contexts:contexts, ctx:ctx}) YIELD value RETURN value.query;
+CALL apoc.do.when(size(contexts) > 0, "WITH 'context:('+apoc.text.join(contexts,' ')+')' AS query RETURN query", 'RETURN "context:empty" as query', {contexts:contexts}) YIELD value WITH value.query AS query 
+CALL apoc.index.relationships('BY',query) YIELD start, rel WHERE 'Statement' IN LABELS(start) RETURN DISTINCT start, rel;
+
 ```
