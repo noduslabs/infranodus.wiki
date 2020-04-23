@@ -98,3 +98,11 @@ PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:C
 
 because in the first case there are less Statement nodes and context nodes processed as the condition is stricter
 
+
+## Unfold parameters right into the query:
+```
+WITH 'context:('+apoc.text.join($contexts,' ')+')' as query
+WITH cons 
+CALL apoc.index.relationships('TO',query) 
+...
+```
