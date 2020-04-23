@@ -130,8 +130,7 @@ CALL apoc.index.relationships('IN','user:16c01100-aa92-11e3-a3f6-35e25c9775ff') 
 or using the new Neo4j 3.5 Indexes (not working:
 
 ```
-CALL db.index.fulltext.queryRelationships('IN','user:16c01100-aa92-11e3-a3f6-35e25c9775ff') YIELD start,end RETURN DISTINCT start, end LIMIT 5;
-
+PROFILE CALL db.index.fulltext.queryRelationships('IN','user:16c01100-aa92-11e3-a3f6-35e25c9775ff') YIELD relationship WITH DISTINCT relationship, startNode(relationship) AS start, endNode(relationship) AS end RETURN start, end;
 
 ```
 
@@ -144,4 +143,13 @@ PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'}), (u)<-[rel:BY
 Constructing parameters using Cypher:
 ```
 WITH 'context:('+apoc.text.join(['aa','bb'],' ')+')' AS query RETURN query;
+```
+
+Work in progress:
+
+```
+PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'}), 
+(u)<-[:BY]-(ctx:Context) WHERE ctx.name='luas' 
+WITH COLLECT (DISTINCT ctx.uid) as contexts 
+CALL apoc.do.when(contexts IS NOT NULL, "WITH 'context:('+apoc.text.join(contexts,' ')+')' AS query RETURN query", 'RETURN "context:empty"', {contexts:contexts, ctx:ctx}) YIELD value RETURN value.query;
 ```
