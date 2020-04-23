@@ -112,3 +112,31 @@ Real application:
 ```
 PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:Context) WITH COLLECT (DISTINCT ctx.uid) as contexts WITH 'context:('+apoc.text.join(contexts,' ')+')' AS query CALL apoc.index.relationships('BY',query) YIELD rel, start, end RETURN DISTINCT start, rel LIMIT 5;
 ```
+
+Checking for labels:
+
+```
+PROFILE MATCH (u:User{uid:'15229100-b20e-11e3-80d3-6150cb20a1b9'})<-[:BY]-(ctx:Context) WITH COLLECT (DISTINCT ctx.uid) as contexts WITH 'context:('+apoc.text.join(contexts,' ')+')' AS query CALL apoc.index.relationships('BY',query) YIELD rel, start, end WHERE 'Statement' IN LABELS(start) RETURN DISTINCT start, rel;
+```
+
+Best is this (CHOSEN for several contexts): 
+```
+PROFILE MATCH (u:User{uid:'15229100-b20e-11e3-80d3-6150cb20a1b9'}), (u)<-[:BY]-(ctx:Context) WITH COLLECT (DISTINCT ctx.uid) as contexts WITH 'context:('+apoc.text.join(contexts,' ')+')' AS query CALL apoc.index.relationships('BY',query) YIELD start, rel WHERE 'Statement' IN LABELS(start) RETURN DISTINCT start, rel;
+```
+
+```
+CALL apoc.index.relationships('IN','user:16c01100-aa92-11e3-a3f6-35e25c9775ff') YIELD start,end RETURN DISTINCT start, end;
+```
+or using the new Neo4j 3.5 Indexes (not working:
+
+```
+CALL db.index.fulltext.queryRelationships('IN','user:16c01100-aa92-11e3-a3f6-35e25c9775ff') YIELD start,end RETURN DISTINCT start, end LIMIT 5;
+
+
+```
+
+and this (CHOSEN):
+```
+PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'}), (u)<-[rel:BY]-(s:Statement) RETURN distinct s, rel;
+```
+
