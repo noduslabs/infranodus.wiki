@@ -140,3 +140,8 @@ and this (CHOSEN):
 PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'}), (u)<-[rel:BY]-(s:Statement) RETURN distinct s, rel;
 ```
 
+
+Constructing parameters using Cypher:
+```
+WITH 'context:('+apoc.text.join(['aa','bb'],' ')+')' AS query RETURN query;
+```
