@@ -145,8 +145,7 @@ Constructing parameters using Cypher:
 WITH 'context:('+apoc.text.join(['aa','bb'],' ')+')' AS query RETURN query;
 ```
 
-Work in progress:
-
+Final most efficient query that also checks if a context exists.
 ```
 PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'}), 
 (u)<-[:BY]-(ctx:Context) WHERE ctx.name='fdafdsfdassqw'
