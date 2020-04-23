@@ -70,17 +70,31 @@ PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:C
 PROFILE UNWIND $contexts as context MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:Context{uid:context.id}) WITH DISTINCT ctx MATCH (s:Statement)-[:IN]->(ctx) RETURN distinct s, ctx;
 ```
 
-Interesting examples:
+## Interesting examples for speed:
 
 this:
+```
+PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:Context) WITH DISTINCT ctx MATCH (ctx)<-[:IN]-(s:Statement) RETURN distinct s, ctx;
+```
+
+is faster than 
+
+```
+PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:Context)<-[:IN]-(s:Statement) RETURN distinct s, ctx;
+```
+because it collects distinct contexts before linking them to statements
+
+and it's kind of the same speed but less DB hits than this:
+
 ```
 PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:Context) WITH COLLECT (DISTINCT ctx.uid) as contexts MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(s:Statement)-[:IN]->(ctx) WHERE ctx.uid IN contexts RETURN distinct s, ctx;
 ```
 
-is faster than this
+which is faster than this
 
 ```
 PROFILE MATCH (u:User{uid:'16c01100-aa92-11e3-a3f6-35e25c9775ff'})<-[:BY]-(ctx:Context) WITH COLLECT (DISTINCT ctx.uid) as contexts MATCH (s:Statement)-[:IN]->(ctx) WHERE ctx.uid IN contexts RETURN distinct s, ctx;
 ```
 
-Because in the first case there are less Statement nodes and context nodes processed as the condition is stricter
+because in the first case there are less Statement nodes and context nodes processed as the condition is stricter
+
