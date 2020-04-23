@@ -127,7 +127,7 @@ PROFILE MATCH (u:User{uid:'15229100-b20e-11e3-80d3-6150cb20a1b9'}), (u)<-[:BY]-(
 ```
 CALL apoc.index.relationships('IN','user:16c01100-aa92-11e3-a3f6-35e25c9775ff') YIELD start,end RETURN DISTINCT start, end;
 ```
-or using the new Neo4j 3.5 Indexes (not working:
+or using the new Neo4j 3.5 Indexes (much slower than APOC):
 
 ```
 PROFILE CALL db.index.fulltext.queryRelationships('IN','user:16c01100-aa92-11e3-a3f6-35e25c9775ff') YIELD relationship WITH DISTINCT relationship, startNode(relationship) AS start, endNode(relationship) AS end RETURN start, end;
