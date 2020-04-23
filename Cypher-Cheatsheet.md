@@ -106,3 +106,4 @@ WITH cons
 CALL apoc.index.relationships('TO',query) 
 ...
 ```
+https://stackoverflow.com/questions/54372777/sending-parameters-to-apoc-in-cypher-neo4j
