@@ -186,3 +186,10 @@ So to check for the emptiness:
 MATCH (c:Concept{name:'infranodus'}) WITH c, [] AS list
 UNWIND CASE WHEN list = [] THEN [null] ELSE list END as l WITH l,c RETURN l,c;
 ```
+
+Another option:
+
+```
+MATCH (c:Concept) WITH c, $lists AS lists LIMIT 1
+UNWIND CASE WHEN lists.about IS null THEN [null] ELSE lists END AS list RETURN list,c;
+```
