@@ -154,3 +154,35 @@ CALL apoc.do.when(size(contexts) > 0, "WITH 'context:('+apoc.text.join(contexts,
 CALL apoc.index.relationships('BY',query) YIELD start, rel WHERE 'Statement' IN LABELS(start) RETURN DISTINCT start, rel;
 
 ```
+
+
+### UNWIND BUG
+
+```
+MATCH (c:Concept{name:'infranodus'}) WITH c, [1] AS list
+UNWIND list AS l  WITH c RETURN c;
+```
+
+if 
+
+```
+MATCH (c:Concept{name:'infranodus'}) WITH c, [] AS list
+UNWIND list AS l  WITH c RETURN c;
+```
+
+c will not be returned with no explanation of what happened
+
+
+Solution:
+
+```
+MATCH (c:Concept{name:'infranodus'}) WITH c, [null] AS list
+UNWIND list AS l WITH c RETURN c;
+```
+
+So to check for the emptiness:
+
+```
+MATCH (c:Concept{name:'infranodus'}) WITH c, [] AS list
+UNWIND CASE WHEN list = [] THEN [null] ELSE list END as l WITH l,c RETURN l,c;
+```
