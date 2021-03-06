@@ -62,3 +62,10 @@ match (u:User{name:'live'})<-[:BY]-(c:Context)<-[:IN]-(s:Statement)
 return distinct c, count(distinct s) as statements 
 ORDER BY statements DESC; 
 ```
+
+
+Show the contexts of all the users and their sizes:
+
+```
+match (c:Context)<-[:IN]-(s:Statement) return distinct c, count(distinct s) as statements ORDER BY statements DESC;
+```
